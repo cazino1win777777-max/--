@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#090515">
+<title>500 STARS — 500 REASONS</title>
+<style>
+:root{--pink:#ff8bd8;--violet:#a78bfa;--gold:#ffe6a6;--ink:#090515}
+*{box-sizing:border-box}
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:var(--ink);color:#fff;font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif}
+body{background:radial-gradient(ellipse at 50% 48%,#241047 0%,#100921 42%,#07040f 100%)}
+canvas{position:fixed;inset:0;width:100%;height:100%;touch-action:none}
+.overlay{position:fixed;inset:0;pointer-events:none;display:flex;flex-direction:column;align-items:center}
+.top{width:min(900px,92vw);padding:24px 10px 0;display:flex;justify-content:space-between;align-items:center;gap:12px;pointer-events:auto}
+.brand{font-size:12px;letter-spacing:.28em;color:#d7c7ff;font-weight:700}
+.counter{font-size:12px;color:#d8c8f7;background:#ffffff0d;border:1px solid #ffffff20;border-radius:999px;padding:9px 13px;backdrop-filter:blur(12px)}
+.hero{margin-top:7vh;text-align:center;padding:0 20px;text-shadow:0 0 25px #c26bff55}
+.kicker{font-size:10px;letter-spacing:.35em;color:#d2b8ff;text-transform:uppercase}
+h1{font-family:Georgia,serif;font-size:clamp(34px,7vw,72px);font-weight:400;letter-spacing:.06em;margin:12px 0 8px;background:linear-gradient(100deg,#fff,#ffb9e8 48%,#c4b1ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.subtitle{font-size:clamp(12px,2vw,15px);color:#d7c9ec;max-width:480px;line-height:1.6;margin:auto}
+.hint{position:absolute;bottom:7vh;text-align:center;color:#d9c8efaa;font-size:12px;letter-spacing:.05em;line-height:1.7;padding:0 22px}
+.hint b{color:#fff;font-weight:600}
+button{font:inherit;color:inherit}
+.sound{pointer-events:auto;border:1px solid #ffffff26;background:#ffffff0b;color:#eee;border-radius:999px;padding:9px 12px;font-size:11px;cursor:pointer}
+.modal{position:fixed;inset:0;display:none;place-items:center;padding:20px;background:#05030bc9;backdrop-filter:blur(10px);z-index:5}
+.modal.show{display:grid}
+.panel{width:min(440px,100%);border:1px solid #ffffff2b;border-radius:24px;padding:28px 24px;background:linear-gradient(145deg,#24123beF,#100b23f5);box-shadow:0 20px 90px #0009,0 0 50px #b66bff22;text-align:center;position:relative}
+.close{position:absolute;right:14px;top:12px;border:0;background:transparent;color:#d9c7ef;font-size:24px;cursor:pointer}
+.star-icon{font-size:28px;color:var(--gold);text-shadow:0 0 20px #ffd77a}
+.number{font-size:10px;letter-spacing:.25em;color:#cbb4ee;margin:10px 0 14px}
+.reason{font-family:Georgia,serif;font-size:clamp(20px,5vw,26px);line-height:1.45;color:#fff;margin:0 0 18px}
+.small{font-size:11px;color:#c6b6d8;line-height:1.6}
+.action{margin-top:20px;border:1px solid #ffb7e477;background:linear-gradient(100deg,#a34bdc,#df68ad);border-radius:999px;padding:11px 20px;font-size:12px;letter-spacing:.04em;cursor:pointer;box-shadow:0 0 25px #d65cbd35}
+.final{display:none;position:fixed;inset:0;z-index:8;background:radial-gradient(ellipse at center,#442064,#10091e 58%,#06040d);align-items:center;justify-content:center;text-align:center;padding:28px}
+.final.show{display:flex}
+.final-inner{max-width:620px}
+.bigheart{font-size:76px;filter:drop-shadow(0 0 25px #ff6fce);animation:pulse 1.8s infinite}
+.final h2{font:400 clamp(30px,7vw,54px) Georgia,serif;color:#ffd0ed;margin:16px 0}
+.final p{font:clamp(16px,3vw,20px)/1.8 Georgia,serif;color:#f6eafa}
+@keyframes pulse{50%{transform:scale(1.12)}}
+@media(max-width:600px){.top{padding-top:16px}.hero{margin-top:8vh}.hint{bottom:4vh}.brand{font-size:10px}.counter{font-size:10px;padding:8px 10px}}
+</style>
+</head>
+<body>
+<canvas id="space" aria-label="Интерактивная галактика из 500 звёзд"></canvas>
+<div class="overlay">
+  <div class="top">
+    <div class="brand">✦ 500 STARS · 500 REASONS</div>
+    <div style="display:flex;gap:8px;align-items:center">
+      <button class="sound" id="sound">♫ Звук: выкл.</button>
+      <div class="counter" id="counter">Открыто: 0 / 500</div>
+    </div>
+  </div>
+  <div class="hero">
+    <div class="kicker">маленькая вселенная, созданная для тебя</div>
+    <h1>Ты — моя галактика</h1>
+    <div class="subtitle">Здесь спрятано 500 звёзд. В каждой — одна причина, почему ты стала для меня особенной.</div>
+  </div>
+  <div class="hint">Коснись любой звезды, чтобы открыть причину.<br><b>Перетаскивай</b> галактику и исследуй её.</div>
+</div>
+<div class="modal" id="modal">
+  <div class="panel">
+    <button class="close" id="close" aria-label="Закрыть">×</button>
+    <div class="star-icon">✦</div>
+    <div class="number" id="reasonNumber">ПРИЧИНА №001</div>
+    <p class="reason" id="reasonText"></p>
+    <div class="small">Ещё одна звезда в моей бесконечной вселенной — о тебе.</div>
+    <button class="action" id="next">Открыть ещё одну звезду ✨</button>
+  </div>
+</div>
+<div class="final" id="final">
+  <div class="final-inner">
+    <div class="bigheart">♥</div>
+    <div class="kicker">сигнал найден · вселенная совпала</div>
+    <h2>Ты — моя самая любимая звезда</h2>
+    <p>Я мог бы придумать ещё миллион причин, но даже пятисот не хватит, чтобы рассказать, насколько ты мне дорога. Среди бесконечности звёзд я всё равно выбрал бы ту вселенную, в которой встретил тебя.</p>
+    <button class="action" id="back">Вернуться к звёздам</button>
+  </div>
+</div>
+<script>
+const canvas=document.getElementById('space'),ctx=canvas.getContext('2d');
+let W=0,H=0,dpr=1,stars=[],opened=new Set(),offsetX=0,offsetY=0,dragging=false,lastX=0,lastY=0, moved=0,scale=1;
+const modal=document.getElementById('modal'),counter=document.getElementById('counter');
+const reasonsBase=[
+"Мне нравится, как твоя улыбка может сделать обычный день особенным.",
+"Ты умеешь быть нежной, даже не замечая этого.",
+"С тобой даже тишина кажется уютной.",
+"Мне нравится твой смех — в нём столько жизни.",
+"Ты делаешь мир вокруг немного светлее.",
+"Мне хочется узнавать тебя всё больше и больше.",
+"Ты можешь поднять настроение одним сообщением.",
+"Мне дорого то, как ты смотришь на привычные вещи.",
+"В тебе есть что-то, что невозможно объяснить словами.",
+"Мне нравится, что рядом с тобой хочется быть настоящим.",
+"Ты умеешь оставаться в мыслях даже на расстоянии.",
+"Мне нравится твоя искренность.",
+"Ты особенная не потому, что идеальная, а потому, что ты — это ты.",
+"Мне хочется беречь твою улыбку.",
+"Ты вдохновляешь меня становиться лучше.",
+"Мне нравится, как звучит твоё имя.",
+"С тобой хочется делиться даже маленькими новостями.",
+"Ты умеешь делать простые моменты незабываемыми.",
+"Мне нравится твоя доброта.",
+"Ты приносишь в мои мысли тепло.",
+"Я ценю каждую минуту, когда мы общаемся.",
+"Мне нравится, что у тебя свой неповторимый характер.",
+"Ты заставляешь меня улыбаться без причины.",
+"Мне хочется узнавать все маленькие детали о тебе.",
+"Ты умеешь быть красивой даже в самых обычных моментах.",
+"Мне нравится твоя энергия.",
+"С тобой хочется строить планы и мечтать.",
+"Ты напоминаешь мне, что счастье бывает в мелочах.",
+"Мне нравится, когда ты рассказываешь о том, что тебе интересно.",
+"Ты делаешь расстояние менее важным.",
+"Мне хочется поддерживать тебя, когда день выдался непростым.",
+"Я люблю твою способность удивлять.",
+"Мне нравится твоя манера говорить.",
+"Ты добавляешь красок в мои будни.",
+"С тобой хочется смеяться дольше.",
+"Мне нравится, что у тебя есть свои мечты.",
+"Ты заслуживаешь самого тёплого отношения.",
+"Мне нравится замечать в тебе всё новые прекрасные мелочи.",
+"Ты умеешь быть одновременно сильной и ранимой.",
+"Я рад, что однажды наши дороги пересеклись.",
+"Мне нравится, как ты можешь увлечённо о чём-то рассказывать.",
+"Ты — человек, о котором хочется думать с улыбкой.",
+"Мне хочется быть рядом не только в лёгкие дни.",
+"Ты делаешь обычное «привет» приятным.",
+"Мне нравится твоя непосредственность.",
+"Ты напоминаешь мне о том, как много значит внимание.",
+"Мне нравится, что с каждым разговором я узнаю тебя глубже.",
+"Ты — маленькое чудо в огромном мире.",
+"Мне нравится твоя уникальность, которую не повторить.",
+"Потому что каждый день я нахожу в тебе что-то новое."
+];
+const frames=[
+"И если бы мне пришлось выбирать снова, я бы снова захотел узнать именно тебя.",
+"И это одна из тех мелочей, которые делают тебя неповторимой.",
+"И я надеюсь, что однажды смогу сказать это тебе, глядя в глаза.",
+"И мне хочется, чтобы ты никогда не забывала, насколько ты ценна.",
+"И даже среди тысячи красивых вещей мой взгляд всё равно искал бы тебя.",
+"И за это я мысленно благодарю случай, который нас познакомил.",
+"И мне хочется собирать с тобой ещё больше таких моментов.",
+"И именно из таких маленьких деталей складывается моё большое чувство.",
+"И это чувство не нуждается в идеальных словах, чтобы быть настоящим.",
+"И, наверное, поэтому эта звезда сегодня светит именно для тебя."
+];
+const reasons=Array.from({length:500},(_,i)=>{
+  const base=reasonsBase[i%reasonsBase.length],frame=frames[Math.floor(i/reasonsBase.length)%frames.length];
+  return i<50?base:base+" "+frame;
+});
+function resize(){dpr=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;canvas.width=W*dpr;canvas.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);makeStars()}
+function rand(seed){let x=Math.sin(seed*127.1+311.7)*43758.5453;return x-Math.floor(x)}
+function makeStars(){
+ stars=[];
+ const cx=W/2,cy=H*.52,arms=4;
+ for(let i=0;i<500;i++){
+  const r=Math.pow(rand(i+1),.72)*Math.min(W,H)*.62;
+  const arm=i%arms,angle=arm*Math.PI*2/arms+r*.018+(rand(i+900)-.5)*.9;
+  const spread=(rand(i+1200)-.5)*Math.min(W,H)*.12;
+  const x=cx+Math.cos(angle)*r+Math.cos(angle+Math.PI/2)*spread;
+  const y=cy+Math.sin(angle)*r*.62+Math.sin(angle+Math.PI/2)*spread*.62;
+  stars.push({x,y,size:.7+rand(i+33)*1.8,phase:rand(i+77)*6.28,bright:.35+rand(i+88)*.65,id:i});
+ }
+}
+let tick=0;
+function draw(){
+ ctx.clearRect(0,0,W,H);tick+=.012;
+ const cx=W/2+offsetX,cy=H*.52+offsetY;
+ const neb=ctx.createRadialGradient(cx,cy,10,cx,cy,Math.min(W,H)*.6);
+ neb.addColorStop(0,'rgba(151,75,205,.17)');neb.addColorStop(.45,'rgba(91,49,143,.09)');neb.addColorStop(1,'rgba(5,3,15,0)');
+ ctx.fillStyle=neb;ctx.fillRect(0,0,W,H);
+ // distant stars
+ for(let i=0;i<170;i++){let x=rand(i+400)*W,y=rand(i+800)*H,a=.18+.35*Math.sin(tick+rand(i+5)*6);ctx.fillStyle=`rgba(220,207,255,${a})`;ctx.fillRect(x,y,1,1)}
+ stars.forEach((s,i)=>{
+  const x=s.x+offsetX,y=s.y+offsetY;
+  const pulse=.55+.45*Math.sin(tick*1.4+s.phase),isOpen=opened.has(i);
+  const color=i%37===0?'255,218,150':i%11===0?'255,145,220':'205,190,255';
+  const radius=s.size*(isOpen?1.9:1)*(.75+pulse*.5);
+  ctx.beginPath();ctx.fillStyle=`rgba(${color},${isOpen?.95:.35+s.bright*.55})`;ctx.shadowBlur=isOpen?18:7;ctx.shadowColor=`rgba(${color},.9)`;ctx.arc(x,y,radius,0,Math.PI*2);ctx.fill();ctx.shadowBlur=0;
+  if(i%37===0){ctx.beginPath();ctx.strokeStyle=`rgba(255,220,170,${.12+pulse*.18})`;ctx.lineWidth=.7;ctx.moveTo(x-5,y);ctx.lineTo(x+5,y);ctx.moveTo(x,y-5);ctx.lineTo(x,y+5);ctx.stroke()}
+ });
+ requestAnimationFrame(draw);
+}
+function updateCounter(){counter.textContent=`Открыто: ${opened.size} / 500`}
+function openStar(i){
+ opened.add(i);updateCounter();
+ document.getElementById('reasonNumber').textContent=`ПРИЧИНА №${String(i+1).padStart(3,'0')}`;
+ document.getElementById('reasonText').textContent=i===499?
+ "Потому что из всех пятисот причин и бесконечности звёзд я всё равно выбираю тебя. Ты — моя любимая часть этой Вселенной. ❤️":reasons[i];
+ modal.classList.add('show');
+ if(opened.size===500) setTimeout(()=>document.getElementById('final').classList.add('show'),700);
+}
+function nearest(x,y){let best=-1,dist=30;stars.forEach((s,i)=>{let d=Math.hypot(s.x+offsetX-x,s.y+offsetY-y);if(d<dist){dist=d;best=i}});return best}
+canvas.addEventListener('pointerdown',e=>{dragging=true;moved=0;lastX=e.clientX;lastY=e.clientY;canvas.setPointerCapture(e.pointerId)});
+canvas.addEventListener('pointermove',e=>{if(!dragging)return;let dx=e.clientX-lastX,dy=e.clientY-lastY;moved+=Math.abs(dx)+Math.abs(dy);offsetX+=dx;offsetY+=dy;lastX=e.clientX;lastY=e.clientY});
+canvas.addEventListener('pointerup',e=>{dragging=false;if(moved<8){let i=nearest(e.clientX,e.clientY);if(i>=0)openStar(i)}});
+document.getElementById('close').onclick=()=>modal.classList.remove('show');
+document.getElementById('next').onclick=()=>{modal.classList.remove('show');let i;do{i=Math.floor(Math.random()*500)}while(opened.has(i)&&opened.size<500);if(i>=0)openStar(i)};
+document.getElementById('back').onclick=()=>document.getElementById('final').classList.remove('show');
+modal.addEventListener('click',e=>{if(e.target===modal)modal.classList.remove('show')});
+let audioCtx=null,osc=null,gain=null,soundOn=false;
+document.getElementById('sound').onclick=()=>{
+ soundOn=!soundOn;document.getElementById('sound').textContent=soundOn?'♫ Звук: вкл.':'♫ Звук: выкл.';
+ if(soundOn){try{audioCtx=audioCtx||new(window.AudioContext||window.webkitAudioContext)();osc=audioCtx.createOscillator();gain=audioCtx.createGain();osc.type='sine';osc.frequency.value=110;gain.gain.value=.018;osc.connect(gain);gain.connect(audioCtx.destination);osc.start()}catch(e){soundOn=false;document.getElementById('sound').textContent='♫ Звук недоступен'}}
+ else if(osc){osc.stop();osc=null}
+};
+addEventListener('resize',resize);resize();draw();
+</script>
+</body>
+</html>
